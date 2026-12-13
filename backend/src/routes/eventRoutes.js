@@ -1,10 +1,12 @@
 const express = require('express');
 const eventController = require('../controllers/eventController');
+const bookingController = require('../controllers/bookingController');
 const {
   createEventValidator,
   updateEventValidator,
   addSeatsValidator,
 } = require('../validators/eventValidator');
+const { bookTicketsValidator } = require('../validators/bookingValidator');
 const validate = require('../middleware/validate');
 const { authenticate, authorize } = require('../middleware/auth');
 
@@ -38,6 +40,13 @@ router.post(
   addSeatsValidator,
   validate,
   eventController.addSeats
+);
+router.post(
+  '/:id/book',
+  authenticate,
+  bookTicketsValidator,
+  validate,
+  bookingController.book
 );
 
 module.exports = router;
