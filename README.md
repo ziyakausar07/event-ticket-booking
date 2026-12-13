@@ -258,15 +258,21 @@ See [`screenshots/README.md`](screenshots/README.md). Automated browser screensh
 
 ---
 
+## Live Deployment
+- **Frontend (Vercel):** https://event-ticket-booking-teal-delta.vercel.app
+- **Backend API (Render):** https://event-ticket-booking-fpe6.onrender.com
+- **Health Check:** https://event-ticket-booking-fpe6.onrender.com/api/health
+- **Database:** Neon PostgreSQL
+
+---
+
 ## Deployment Readiness
 
-| Layer | Recommended Platform | Configuration |
-|-------|----------------------|---------------|
-| Database | Neon PostgreSQL (configured) or Supabase | Provide `DATABASE_URL` |
-| Backend | Render or Railway | Root: `backend`, Build: `npm install && npx prisma generate && npx prisma migrate deploy`, Start: `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `FRONTEND_URL`, `NODE_ENV=production` |
-| Frontend | Vercel | Root: `frontend`, Build: `npm run build`, Output: `dist`. Set `VITE_API_URL=https://<backend-url>/api` |
-
-*(Note: Production deployment has not yet been executed; this repository is prepared for deployment.)*
+| Layer | Platform | Configuration |
+|-------|----------|---------------|
+| Database | Neon PostgreSQL (Live) | `DATABASE_URL` |
+| Backend | Render (Live) | Root: `backend`, Build: `npm install --include=dev && npx prisma generate && npx prisma migrate deploy`, Start: `npm start`. Env: `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `FRONTEND_URL`, `NODE_ENV=production` |
+| Frontend | Vercel (Live) | Root: `frontend`, Build: `npm run build`, Output: `dist`. Env: `VITE_API_URL=https://event-ticket-booking-fpe6.onrender.com/api` |
 
 ---
 
