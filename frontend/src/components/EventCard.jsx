@@ -5,11 +5,13 @@ import {
   FALLBACK_EVENT_IMAGE,
   formatCurrency,
   formatDate,
+  isUpcomingEvent,
 } from '../utils/formatters';
 
 export default function EventCard({ event }) {
   const soldOut = event.availableSeats <= 0;
-  const lowSeats = event.availableSeats > 0 && event.availableSeats <= 10;
+  const started = !isUpcomingEvent(event.eventDate);
+  const lowSeats = !soldOut && !started && event.availableSeats <= 10;
   const badgeStyle = CATEGORY_STYLES[event.category] || CATEGORY_STYLES.Other;
 
   return (
@@ -70,8 +72,15 @@ export default function EventCard({ event }) {
               <Users className="h-3.5 w-3.5" />
               {event.availableSeats} seats
             </span>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition group-hover:bg-indigo-600 group-hover:text-white">
-              <ArrowRight className="h-4 w-4" />
+            <span
+              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                soldOut || started
+                  ? 'cursor-not-allowed bg-slate-200 text-slate-500'
+                  : 'bg-indigo-600 text-white group-hover:bg-indigo-700'
+              }`}
+            >
+              {soldOut ? 'Sold Out' : started ? 'Started' : 'Book'}
+              {!soldOut && !started && <ArrowRight className="h-3.5 w-3.5" />}
             </span>
           </div>
         </div>
